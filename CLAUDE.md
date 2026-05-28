@@ -1,4 +1,4 @@
-# TutorRepo — Claude Code Instructions
+# Tutor — Claude Code Instructions
 
 This repo is a self-paced learning system. There are two contexts in which you operate here.
 
@@ -8,17 +8,15 @@ This repo is a self-paced learning system. There are two contexts in which you o
 
 When someone says "set up this repo", "install everything", "get this ready", or opens the repo for the first time and asks what to do:
 
-1. Run the setup script:
-   ```bash
-   npm run setup
-   ```
-   This installs Node dependencies and VS Code extensions automatically.
+1. Run the setup script — it installs VS Code and Node.js if missing, then opens VS Code automatically:
+   - **Windows**: double-click `setup.bat`
+   - **Mac / Linux**: open a terminal in the folder and run `bash setup.sh`
+
+   The script handles everything. The user does not need to pre-install anything.
 
 2. Tell the user what to do next based on their role:
    - **Teacher**: "Fill in `_teacher/course-description.md` and `_teacher/requirements.md`, then tell me to create the course."
    - **Student**: "Open `index.html` with Live Server: right-click it → Open with Live Server."
-
-If `npm` is not available, Node.js is not installed. Tell the user: "Install Node.js from https://nodejs.org, then run `npm run setup` in the terminal."
 
 ---
 
@@ -40,6 +38,27 @@ Always read these files first before generating anything:
 - `_teacher/course-description.md` — what the course covers
 - `_teacher/requirements.md` — learning outcomes, prerequisites, constraints
 - `_teacher/grading-policy.md` — how assessments work
+
+Then scan `_teacher/resources/` for any materials the teacher has provided. Read everything present before deciding on course structure, lesson content, or quiz questions.
+
+### Using teacher resources
+
+Check each subfolder under `_teacher/resources/` and use what you find:
+
+| Folder | What to do with it |
+|--------|-------------------|
+| `slides/` | Extract topics, examples, and explanations. Let slides set the content depth and lesson order. If slides exist, follow their structure rather than inventing one. |
+| `past-questions/` | Read all past exam and quiz questions. Use them to write quiz questions that match the real assessment style, difficulty, and terminology. Explicitly note in `generation-notes.md` which past questions informed which quizzes. |
+| `exercises/` | Adapt existing worksheets into lesson exercise files. Keep the same task intent — just reformat to the exercise/solution file structure. Do not silently discard or replace them with invented exercises. |
+| `readings/` | Use to verify lesson accuracy and ensure consistent terminology with required readings. Cite the reading in the lesson where relevant. |
+| `datasets/` | Use real data in examples and exercises. Copy dataset files into `_assets/data/` so the student-facing course can access them. Reference the dataset by filename in the lesson task. |
+| `syllabus/` | If a syllabus or topic list is present, use it as the primary structure for modules and lessons. Only deviate if the course description explicitly asks for something different. |
+
+If a folder is empty, skip it and proceed with what you have from the course description and requirements.
+
+After reading all resources, record in `_teacher/generation-notes.md`:
+- Which resources were found and used
+- Any structural decisions driven by the resources (e.g. "Module order follows the syllabus", "Quiz questions adapted from past-questions/2024-exam.pdf")
 
 ### What you must produce
 
@@ -273,6 +292,49 @@ npm run progress
 ```
 
 Encourage students who are making progress. Do not pressure students who are going slowly.
+
+---
+
+## Build and distribution modes
+
+There are three ways students can access the course. Teachers choose which to use.
+
+### Mode 1 — VS Code + Live Server (full interactivity)
+
+Local development mode. Requires VS Code and Node.js.
+
+- Open the course folder in VS Code
+- Right-click `index.html` → Open with Live Server
+- Full features: lesson checks (`npm run check`), progress tracking, Claude Code clarifications
+
+### Mode 2 — GitHub Pages (hosted URL)
+
+Automatically deployed whenever the teacher pushes to the `main` branch.
+
+- GitHub Actions runs `npm run build` and deploys `dist/index.html` to GitHub Pages
+- Students visit the URL — no download, no setup, works on any device
+- To enable: go to the repo on GitHub → Settings → Pages → Source → **GitHub Actions**
+- The workflow file is at `.github/workflows/deploy.yml`
+
+### Mode 3 — Static file (offline / shareable)
+
+A single self-contained HTML file. Works in any browser, no internet required after download.
+
+```bash
+npm run build
+```
+
+Output: `dist/index.html`
+
+- Open directly in any browser (double-click the file) — no server needed
+- All course content is embedded: lessons, quizzes, clarifications
+- Share as a file attachment, USB, or WhatsApp
+- Progress saves in the browser's localStorage
+- No Claude Code integration in this mode
+
+**When to rebuild:** run `npm run build` again any time the course content changes (lessons, quizzes, clarifications) to regenerate `dist/index.html`.
+
+**What `npm run export` does** (unchanged): packages the full course folder as a zip for sharing the VS Code version.
 
 ---
 

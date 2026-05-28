@@ -2,6 +2,23 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Setup Repo",
+      "type": "shell",
+      "command": "bash setup.sh",
+      "windows": {
+        "command": "powershell -ExecutionPolicy Bypass -File setup.ps1"
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "Start Preview Server",
       "type": "shell",
       "command": "npm start",

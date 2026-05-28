@@ -240,7 +240,7 @@
       <div id="empty-state" class="screen">
         <span class="badge">Base Repo</span>
         <h2 style="margin-top:16px">No course loaded yet</h2>
-        <p>This is the TutorRepo base. A teacher will fill this in before you receive it.</p>
+        <p>This is the Tutor base. A teacher will fill this in before you receive it.</p>
 
         <div class="steps">
           <h3>For Teachers — Getting Started</h3>
@@ -353,7 +353,7 @@
 
   function $(id) { return document.getElementById(id); }
 
-  function progressKey() { return 'tutorrepo_progress_' + (course ? course.id || 'default' : 'default'); }
+  function progressKey() { return 'tutor_progress_' + (course ? course.id || 'default' : 'default'); }
 
   function loadProgress() {
     try {

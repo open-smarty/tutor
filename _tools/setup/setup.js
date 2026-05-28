@@ -57,7 +57,7 @@ function installExtensions() {
 }
 
 async function main() {
-  console.log('\n📚  TutorRepo Setup\n');
+  console.log('\n📚  Tutor Setup\n');
 
   // Check Node
   if (!checkCommand('node')) {
